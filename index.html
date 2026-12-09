@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lina Abid — Ingénieure logiciel</title>
+<meta name="description" content="Lina Abid, ingénieure logiciel : applications web et mobiles fiables, sécurité des systèmes d'information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b1a; --bg2:#12122a; --ink:#f4f2ff; --muted:#a9a6c9;
+    --violet:#8b5cf6; --pink:#ec4899; --orange:#f59e0b; --cyan:#22d3ee;
+    --grad:linear-gradient(110deg,var(--violet),var(--pink) 50%,var(--orange));
+    --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;letter-spacing:-.02em}
+  h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+  .kicker{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);max-width:620px;font-size:1.05rem}
+  .grad{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  section{padding:110px 0;position:relative;overflow:hidden}
+  html,body{overflow-x:clip}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(11,11,26,.75);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.35rem;text-decoration:none}
+  .logo span{color:var(--pink)}
+  .links{display:flex;gap:30px;align-items:center}
+  .links a{text-decoration:none;font-size:.95rem;color:var(--muted);transition:color .2s}
+  .links a:hover{color:var(--ink)}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--grad);background-size:200% auto;color:#fff !important;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background-position .5s,transform .2s,box-shadow .3s;box-shadow:0 10px 30px -10px rgba(236,72,153,.6)}
+  .btn:hover{background-position:right center;transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(236,72,153,.8)}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.25);box-shadow:none}
+  .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+  .hero .wrap{width:100%}
+  @media (max-height:860px){.scroll{display:none}}
+  .hero video,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero video{opacity:.45}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0%,rgba(11,11,26,.55) 60%,var(--bg) 100%);z-index:1}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.4rem);max-width:900px;margin-bottom:24px}
+  .rotator{display:inline-block;min-width:4ch}
+  .rotator span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes wordIn{from{opacity:0;transform:translateY(40%) rotateX(-60deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .hero p{font-size:1.2rem;max-width:620px;color:var(--muted);margin-bottom:36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+  .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(8px);padding:7px 16px;border-radius:999px;font-size:.85rem;color:var(--muted)}
+  .pill b{color:var(--cyan)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.3);border-radius:14px}
+  .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* marquee */
+  .marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg2)}
+  .track{display:flex;gap:56px;width:max-content;animation:scroll 30s linear infinite}
+  .track span{font-family:"Space Grotesk",sans-serif;font-size:1.4rem;color:rgba(255,255,255,.35);white-space:nowrap}
+  .track span:nth-child(3n+1){color:rgba(236,72,153,.7)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* glow blobs for sections */
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none}
+
+  /* cards */
+  .grid{display:grid;gap:22px;margin-top:48px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+  .card:hover{transform:translateY(-8px);background:rgba(255,255,255,.07)}
+  .card:hover::before{opacity:1}
+  .card h3{font-size:1.3rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;font-size:1.5rem;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(236,72,153,.25))}
+
+  /* projects */
+  .project{padding:0;display:flex;flex-direction:column}
+  .thumb{aspect-ratio:16/10;position:relative;overflow:hidden;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;color:#fff;font-size:1.1rem}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .project:hover .thumb img{transform:scale(1.07)}
+  .t1{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+  .t2{background:linear-gradient(135deg,#06b6d4,#8b5cf6)}
+  .t3{background:linear-gradient(135deg,#f59e0b,#ec4899)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s}
+  .project:hover .thumb::after{transform:translateX(100%)}
+  .project .body{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tag{font-size:.74rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:.12em}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+  .stack span{font-size:.75rem;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:4px 11px;border-radius:999px;color:var(--muted)}
+
+  /* steps */
+  .steps{counter-reset:s}
+  .step{padding-top:70px}
+  .step::after{counter-increment:s;content:"0" counter(s);position:absolute;top:22px;left:30px;font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .skills span{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:7px 15px;border-radius:999px;font-size:.88rem;transition:all .25s}
+  .skills span:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+
+  /* contact */
+  .contact{position:relative;overflow:hidden;border-radius:32px;padding:80px 48px;text-align:center;background:linear-gradient(120deg,#6d28d9,#db2777,#f59e0b);background-size:200% 200%;animation:flow 10s ease infinite}
+  @keyframes flow{50%{background-position:100% 50%}}
+  .contact h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+  .contact p{color:rgba(255,255,255,.85);margin:12px auto 34px;max-width:520px;font-size:1.1rem}
+  .contact .btn{background:#fff;color:#0b0b1a !important;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+  .contact .btn.ghost{background:transparent;color:#fff !important;border-color:rgba(255,255,255,.7)}
+  .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);z-index:40;animation:bob 3s ease-in-out infinite}
+  .wa svg{width:30px;height:30px;fill:#fff}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .grid .reveal:nth-child(2){transition-delay:.1s}
+  .grid .reveal:nth-child(3){transition-delay:.2s}
+  .grid .reveal:nth-child(4){transition-delay:.3s}
+
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:50;width:0}
+
+
+  .lang{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 .9rem Inter,sans-serif;cursor:pointer;transition:background .2s}
+  .lang:hover{background:rgba(255,255,255,.16)}
+  .marquee{direction:ltr}
+  @media (max-width:760px){
+    .links a:not(.btn){display:none}
+    .lang{padding:8px 12px}
+    .about{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .contact{padding:56px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">Lina<span>.</span>Abid</a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#projets">Projets</a>
+      <a href="#methode">Méthode</a>
+      <a href="#apropos">À propos</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
+      <a href="#contact" class="btn">Discutons</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="bg"></canvas>
+  <video autoplay muted loop playsinline preload="auto" id="heroVideo">
+    <source src="videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <p class="kicker">Ingénieure logiciel · Web, mobile &amp; sécurité</p>
+    <h1 id="heroTitle">Je crée des <span class="rotator grad" id="rotator"><span>sites web</span></span><br>qui travaillent pour vous.</h1>
+    <p>Sites, boutiques en ligne, applications web et mobiles, outils de gestion sur mesure : fiables, rapides et sécurisés dès la conception.</p>
+    <div class="cta">
+      <a href="#contact" class="btn">Parlons de votre projet →</a>
+      <a href="#projets" class="btn ghost">Voir les projets</a>
+    </div>
+    <div class="meta">
+      <span class="pill"><span class="dot"></span>Disponible pour de nouveaux projets</span>
+      <span class="pill">Réponse sous <b>24 h</b></span>
+      <span class="pill">Français · العربية · English</span>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<div class="marquee">
+  <div class="track">
+    <span>Sites vitrines</span><span>E-commerce</span><span>Applications iOS</span><span>Java · Spring Boot</span><span>Tableaux de bord</span><span>Automatisation</span><span>Sécurité des SI</span><span>WordPress · WooCommerce</span>
+    <span>Sites vitrines</span><span>E-commerce</span><span>Applications iOS</span><span>Java · Spring Boot</span><span>Tableaux de bord</span><span>Automatisation</span><span>Sécurité des SI</span><span>WordPress · WooCommerce</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="blob" style="width:420px;height:420px;background:#8b5cf6;top:40px;left:-160px"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Services</p>
+      <h2>Ce que je peux faire <span class="grad">pour vous</span></h2>
+      <p class="lead">Du site vitrine à l'outil interne, je m'occupe de tout : conception, développement, mise en ligne et prise en main.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="icon">🛒</div><h3>Sites &amp; boutiques</h3><p>Sites vitrines et e-commerce multilingues, adaptés au mobile, avec paiement en ligne et WhatsApp.</p></div>
+      <div class="card reveal"><div class="icon">📱</div><h3>Applications</h3><p>Applications web sur mesure (Java / Spring Boot, JavaScript) et applications mobiles iOS.</p></div>
+      <div class="card reveal"><div class="icon">📊</div><h3>Outils internes</h3><p>Plateformes de suivi, tableaux de bord et automatisation des tâches répétitives.</p></div>
+      <div class="card reveal"><div class="icon">🔒</div><h3>Sécurité des SI</h3><p>Audit organisationnel, mise en conformité ISO 27002 et DNSSI, politiques et procédures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projets" style="padding-top:20px">
+  <div class="blob" style="width:480px;height:480px;background:#ec4899;top:120px;right:-200px"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Projets</p>
+      <h2>Réalisations</h2>
+      <p class="lead">Une sélection de projets personnels et de démonstrations, chacun avec son besoin, sa solution et ses technologies.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card project reveal">
+        <div class="thumb t1">Capture à venir</div>
+        <div class="body">
+          <span class="tag">E-commerce · Démo</span>
+          <h3>Boutique multilingue</h3>
+          <p>Boutique en ligne en français, arabe et anglais, avec catalogue, panier, paiement en ligne et bouton WhatsApp.</p>
+          <div class="stack"><span>WordPress</span><span>WooCommerce</span><span>Multilingue</span></div>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb t2">Capture à venir</div>
+        <div class="body">
+          <span class="tag">Outil interne · Projet personnel</span>
+          <h3>Gestion de missions d'audit</h3>
+          <p>Application web pour planifier des missions, suivre les constats et les recommandations, déployée en réseau local.</p>
+          <div class="stack"><span>Java</span><span>Spring Boot</span><span>JavaScript</span></div>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="thumb t3">Capture à venir</div>
+        <div class="body">
+          <span class="tag">Site vitrine · Démo</span>
+          <h3>[Nom du projet]</h3>
+          <p>[Le besoin en une phrase, puis ce qui a été réalisé.]</p>
+          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="methode" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Méthode</p>
+      <h2>Comment on travaille <span class="grad">ensemble</span></h2>
+    </div>
+    <div class="grid g4 steps">
+      <div class="card step reveal"><h3>Échange gratuit</h3><p>30 minutes pour comprendre votre besoin et vos contraintes.</p></div>
+      <div class="card step reveal"><h3>Devis clair</h3><p>Un périmètre écrit, un prix fixe et un délai engagé.</p></div>
+      <div class="card step reveal"><h3>Maquette</h3><p>Vous validez le design avant le développement.</p></div>
+      <div class="card step reveal"><h3>Livraison &amp; suivi</h3><p>Mise en ligne, prise en main et 1 mois de corrections.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos" style="padding-top:20px">
+  <div class="blob" style="width:380px;height:380px;background:#22d3ee;bottom:0;left:30%"></div>
+  <div class="wrap about">
+    <div class="reveal">
+      <p class="kicker">À propos</p>
+      <h2>Bonjour, je suis <span class="grad">Lina</span>.</h2>
+      <p class="lead" style="margin-top:16px">Ingénieure d'État en génie logiciel, j'ai commencé comme développeuse d'applications pour le secteur bancaire dans une multinationale IT. J'ai ensuite travaillé sur l'audit de sécurité des systèmes d'information. Aujourd'hui, je réunis ces deux mondes : des applications utiles, bien construites et sécurisées dès la conception.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Compétences</h3>
+      <div class="skills">
+        <span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>HTML / CSS</span>
+        <span>iOS</span><span>WordPress</span><span>WooCommerce</span><span>API REST</span>
+        <span>ISO 27002</span><span>DNSSI</span><span>Gestion de projet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>On en parle ?</h2>
+      <p>Décrivez-moi votre projet : je vous réponds sous 24 h avec une première proposition.</p>
+      <div class="row">
+        <a class="btn" href="https://wa.me/212600000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" href="mailto:contact@exemple.com">E-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Lina Abid · <a href="#">Retour en haut</a></footer>
+
+<a class="wa" href="https://wa.me/212600000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+(function(){
+  var video=document.getElementById('heroVideo');
+  video.addEventListener('error',function(){video.remove();},true);
+  var src=video.querySelector('source');
+  if(src) src.addEventListener('error',function(){video.remove();});
+
+  var c=document.getElementById('bg'),x=c.getContext('2d'),w,h,dpr=Math.min(window.devicePixelRatio||1,2);
+  var colors=['#8b5cf6','#ec4899','#f59e0b','#22d3ee','#6366f1'];
+  var orbs=colors.map(function(col,i){return{col:col,r:0,a:Math.random()*6.28,s:.0015+Math.random()*.002,ox:Math.random(),oy:Math.random()};});
+  var pts=[];
+  function size(){w=c.offsetWidth;h=c.offsetHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    orbs.forEach(function(o){o.r=Math.max(w,h)*(.28+Math.random()*.15);});
+    pts=[];var n=Math.round(w*h/14000);for(var i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
+  size();addEventListener('resize',size);
+  var mx=-999,my=-999;addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  function draw(){
+    x.fillStyle='#0b0b1a';x.fillRect(0,0,w,h);
+    x.globalCompositeOperation='lighter';
+    orbs.forEach(function(o,i){o.a+=o.s;var cx=w*(.2+.6*o.ox)+Math.cos(o.a*(1+i*.3))*w*.18,cy=h*(.2+.6*o.oy)+Math.sin(o.a)*h*.2;
+      var g=x.createRadialGradient(cx,cy,0,cx,cy,o.r);g.addColorStop(0,o.col+'55');g.addColorStop(1,o.col+'00');x.fillStyle=g;x.fillRect(0,0,w,h);});
+    x.globalCompositeOperation='source-over';
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      x.fillStyle='rgba(255,255,255,.55)';x.fillRect(p.x,p.y,1.6,1.6);
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<12000){x.strokeStyle='rgba(255,255,255,'+(.12*(1-d/12000))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+      var mdx=p.x-mx,mdy=p.y-my,md=mdx*mdx+mdy*mdy;if(md<30000){x.strokeStyle='rgba(236,72,153,'+(.5*(1-md/30000))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke();}}
+    requestAnimationFrame(draw);}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) draw(); else {x.fillStyle='#0b0b1a';x.fillRect(0,0,w,h);}
+
+  var WORDS={fr:['sites web','boutiques en ligne','applications iOS','outils sur mesure'],en:['websites','online stores','iOS apps','custom tools']};
+  var lang='fr',k=0;
+  function rotEl(){return document.getElementById('rotator');}
+  setInterval(function(){var w=WORDS[lang];k=(k+1)%w.length;rotEl().innerHTML='<span>'+w[k]+'</span>';},2600);
+
+  var H1={fr:'Je crée des <span class="rotator grad" id="rotator"><span>sites web</span></span><br>qui travaillent pour vous.',
+          en:'I build <span class="rotator grad" id="rotator"><span>websites</span></span><br>that work for you.'};
+  var TITLE={fr:document.title,en:'Lina Abid — Software Engineer'};
+  var EN={
+   "Services":"Services","Projets":"Projects","Méthode":"Process","À propos":"About","Discutons":"Let's talk",
+   "Ingénieure logiciel · Web, mobile &amp; sécurité":"Software engineer · Web, mobile &amp; security",
+   "Sites, boutiques en ligne, applications web et mobiles, outils de gestion sur mesure : fiables, rapides et sécurisés dès la conception.":"Websites, online stores, web and mobile apps, custom business tools: reliable, fast and secure by design.",
+   "Parlons de votre projet →":"Let's talk about your project →","Voir les projets":"See projects",
+   "<span class=\"dot\"></span>Disponible pour de nouveaux projets":"<span class=\"dot\"></span>Available for new projects",
+   "Réponse sous <b>24 h</b>":"Reply within <b>24 h</b>",
+   "Français · العربية · English":"French · Arabic · English",
+   "Sites vitrines":"Showcase websites","E-commerce":"E-commerce","Applications iOS":"iOS apps",
+   "Tableaux de bord":"Dashboards","Automatisation":"Automation","Sécurité des SI":"Information security",
+   "Ce que je peux faire <span class=\"grad\">pour vous</span>":"What I can do <span class=\"grad\">for you</span>",
+   "Du site vitrine à l'outil interne, je m'occupe de tout : conception, développement, mise en ligne et prise en main.":"From showcase sites to internal tools, I handle everything: design, development, launch and hand-over.",
+   "Sites &amp; boutiques":"Websites &amp; stores",
+   "Sites vitrines et e-commerce multilingues, adaptés au mobile, avec paiement en ligne et WhatsApp.":"Multilingual showcase and e-commerce sites, mobile-friendly, with online payment and WhatsApp.",
+   "Applications":"Applications",
+   "Applications web sur mesure (Java / Spring Boot, JavaScript) et applications mobiles iOS.":"Custom web applications (Java / Spring Boot, JavaScript) and iOS mobile apps.",
+   "Outils internes":"Internal tools",
+   "Plateformes de suivi, tableaux de bord et automatisation des tâches répétitives.":"Tracking platforms, dashboards and automation of repetitive tasks.",
+   "Audit organisationnel, mise en conformité ISO 27002 et DNSSI, politiques et procédures.":"Organisational audits, ISO 27002 and DNSSI compliance, policies and procedures.",
+   "Réalisations":"Work",
+   "Une sélection de projets personnels et de démonstrations, chacun avec son besoin, sa solution et ses technologies.":"A selection of personal and demo projects, each with its need, its solution and its stack.",
+   "Capture à venir":"Screenshot coming soon",
+   "E-commerce · Démo":"E-commerce · Demo","Boutique multilingue":"Multilingual store",
+   "Boutique en ligne en français, arabe et anglais, avec catalogue, panier, paiement en ligne et bouton WhatsApp.":"Online store in French, Arabic and English, with catalogue, cart, online payment and WhatsApp button.",
+   "Multilingue":"Multilingual",
+   "Outil interne · Projet personnel":"Internal tool · Personal project","Gestion de missions d'audit":"Audit engagement manager",
+   "Application web pour planifier des missions, suivre les constats et les recommandations, déployée en réseau local.":"Web app to plan engagements and track findings and recommendations, deployed on a local network.",
+   "Site vitrine · Démo":"Showcase site · Demo","[Nom du projet]":"[Project name]",
+   "[Le besoin en une phrase, puis ce qui a été réalisé.]":"[The need in one sentence, then what was built.]",
+   "Comment on travaille <span class=\"grad\">ensemble</span>":"How we work <span class=\"grad\">together</span>",
+   "Échange gratuit":"Free call","30 minutes pour comprendre votre besoin et vos contraintes.":"30 minutes to understand your needs and constraints.",
+   "Devis clair":"Clear quote","Un périmètre écrit, un prix fixe et un délai engagé.":"A written scope, a fixed price and a committed deadline.",
+   "Maquette":"Mock-up","Vous validez le design avant le développement.":"You approve the design before development starts.",
+   "Livraison &amp; suivi":"Delivery &amp; support","Mise en ligne, prise en main et 1 mois de corrections.":"Launch, hand-over and 1 month of fixes.",
+   "Bonjour, je suis <span class=\"grad\">Lina</span>.":"Hi, I'm <span class=\"grad\">Lina</span>.",
+   "Ingénieure d'État en génie logiciel, j'ai commencé comme développeuse d'applications pour le secteur bancaire dans une multinationale IT. J'ai ensuite travaillé sur l'audit de sécurité des systèmes d'information. Aujourd'hui, je réunis ces deux mondes : des applications utiles, bien construites et sécurisées dès la conception.":"A software engineer by training, I started as an application developer for the banking sector at a multinational IT company, then moved into information security auditing. Today I bring both worlds together: useful, well-built applications that are secure by design.",
+   "Compétences":"Skills","Gestion de projet":"Project management",
+   "On en parle ?":"Shall we talk?",
+   "Décrivez-moi votre projet : je vous réponds sous 24 h avec une première proposition.":"Tell me about your project: I'll reply within 24 hours with a first proposal.",
+   "WhatsApp":"WhatsApp","E-mail":"Email",
+   "© 2026 Lina Abid · <a href=\"#\">Retour en haut</a>":"© 2026 Lina Abid · <a href=\"#\">Back to top</a>"
+  };
+  var SEL='.links a,.kicker,.hero p,.cta .btn,.pill,.track span,h2,h3,.lead,.card p,.thumb,.tag,.stack span,.skills span,.contact p,.contact .btn,footer';
+  function norm(t){return t.replace(/\s+/g,' ').trim();}
+  var els=[].slice.call(document.querySelectorAll(SEL)).filter(function(el){return !el.closest('#heroTitle');});
+  els.forEach(function(el){el.setAttribute('data-fr',el.innerHTML);});
+  var btnL=document.getElementById('langBtn');
+  function setLang(l){
+    lang=l;k=0;
+    document.documentElement.lang=l;
+    document.title=TITLE[l];
+    document.getElementById('heroTitle').innerHTML=H1[l];
+    els.forEach(function(el){var fr=el.getAttribute('data-fr');var t=EN[norm(fr)];el.innerHTML=(l==='en'&&t)?t:fr;});
+    btnL.textContent=(l==='en'?'FR':'EN');
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  btnL.addEventListener('click',function(){setLang(lang==='en'?'fr':'en');});
+  var saved='fr';try{saved=localStorage.getItem('lang')||'fr';}catch(e){}
+  if(/[?&]lang=en/.test(location.search))saved='en';
+  if(saved==='en')setLang('en');
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  var nav=document.getElementById('nav'),bar=document.getElementById('progress');
+  addEventListener('scroll',function(){var s=scrollY,m=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('scrolled',s>30);bar.style.width=(m>0?s/m*100:0)+'%';},{passive:true});
+
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='translateY(-8px) perspective(800px) rotateX('+(-py*6)+'deg) rotateY('+(px*6)+'deg)';});
+    card.addEventListener('mouseleave',function(){card.style.transform='';});
+  });
+})();
+</script>
+</body>
+</html>
