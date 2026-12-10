@@ -135,49 +135,65 @@ const TEXTES = {
     fr: "Une sélection de projets personnels et de démonstrations, chacun avec son besoin, sa solution et ses technologies.",
     en: "A selection of personal and demo projects, each with its need, its solution and its stack."
   },
-  projets_4: {
-    fr: "Capture à venir",
-    en: "Screenshot coming soon"
+  projets_voir: {
+    fr: "Voir la démo →",
+    en: "View demo →"
   },
-  projets_5: {
-    fr: "E-commerce · Démo",
-    en: "E-commerce · Demo"
-  },
-  projets_6: {
-    fr: "Boutique multilingue",
-    en: "Multilingual store"
-  },
-  projets_7: {
-    fr: "Boutique en ligne en français, arabe et anglais, avec catalogue, panier, paiement en ligne et bouton WhatsApp.",
-    en: "Online store in French, Arabic and English, with catalogue, cart, online payment and WhatsApp button."
-  },
-  projets_8: {
-    fr: "Multilingue",
-    en: "Multilingual"
-  },
-  projets_9: {
-    fr: "Outil interne · Projet personnel",
-    en: "Internal tool · Personal project"
-  },
-  projets_10: {
-    fr: "Gestion de missions d'audit",
-    en: "Audit engagement manager"
-  },
-  projets_11: {
-    fr: "Application web pour planifier des missions, suivre les constats et les recommandations, déployée en réseau local.",
-    en: "Web app to plan engagements and track findings and recommendations, deployed on a local network."
-  },
-  projets_12: {
+  projets_vitrine_tag: {
     fr: "Site vitrine · Démo",
     en: "Showcase site · Demo"
   },
-  projets_13: {
-    fr: "[Nom du projet]",
-    en: "[Project name]"
+  projets_vitrine_titre: {
+    fr: "Restaurant Dar Zitoun",
+    en: "Dar Zitoun restaurant"
   },
-  projets_14: {
-    fr: "[Le besoin en une phrase, puis ce qui a été réalisé.]",
-    en: "[The need in one sentence, then what was built.]"
+  projets_vitrine_texte: {
+    fr: "Site vitrine pour un restaurant : menu, histoire, horaires et formulaire de réservation, adapté au mobile.",
+    en: "Showcase website for a restaurant: menu, story, opening hours and booking form, mobile-friendly."
+  },
+  projets_boutique_tag: {
+    fr: "E-commerce · Démo",
+    en: "E-commerce · Demo"
+  },
+  projets_boutique_titre: {
+    fr: "Boutique multilingue",
+    en: "Multilingual store"
+  },
+  projets_boutique_texte: {
+    fr: "Boutique en ligne en français, arabe et anglais, avec catalogue, filtres, panier, paiement en ligne simulé et bouton WhatsApp.",
+    en: "Online store in French, Arabic and English, with catalogue, filters, cart, simulated online payment and WhatsApp button."
+  },
+  projets_multilingue: {
+    fr: "Multilingue",
+    en: "Multilingual"
+  },
+  projets_app_tag: {
+    fr: "Application mobile · Démo",
+    en: "Mobile app · Demo"
+  },
+  projets_app_titre: {
+    fr: "Masrouf, suivi de budget",
+    en: "Masrouf, budget tracker"
+  },
+  projets_app_texte: {
+    fr: "Application mobile pour suivre ses revenus et dépenses, avec graphique par catégorie et ajout rapide d'opérations.",
+    en: "Mobile app to track income and expenses, with a spending chart by category and quick entry."
+  },
+  projets_stockage: {
+    fr: "Stockage local",
+    en: "Local storage"
+  },
+  projets_audit_tag: {
+    fr: "Outil interne · Projet personnel",
+    en: "Internal tool · Personal project"
+  },
+  projets_audit_titre: {
+    fr: "Gestion de missions d'audit",
+    en: "Audit engagement manager"
+  },
+  projets_audit_texte: {
+    fr: "Application web pour planifier des missions, suivre les constats et les recommandations, déployée en réseau local.",
+    en: "Web app to plan engagements and track findings and recommendations, deployed on a local network."
   },
 
   // ===== MÉTHODE =====
